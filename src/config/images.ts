@@ -9,6 +9,7 @@ export const images = {
     { src: "/images/hero_2.jpg", alt: "Eyewear frames from Loga Optical" },
     { src: "/images/hero_1.jpg", alt: "Eyewear collection at Loga Optical" },
   ] satisfies ImageAsset[],
+  about: { src: null, alt: "Inside Loga Optical" } satisfies ImageAsset,
 };
 
 const categoryImages: Record<string, ImageAsset> = {

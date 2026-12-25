@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { redirect } from "next/navigation";
+import { categoryHref } from "@/config/site";
 
-export const metadata: Metadata = { title: "Category" };
-
-export default function Page() {
-  return <PagePlaceholder title="Category" description="Browse by category." />;
+export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+  redirect(categoryHref((await params).slug));
 }

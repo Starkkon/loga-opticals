@@ -19,11 +19,15 @@ export const siteConfig = {
     { label: "Lens accessories", slug: "lens-accessories", home: true },
   ],
   services: [
-    { name: "Eye testing", description: "Have your eyesight checked in store." },
-    { name: "Prescription consultation", description: "Talk through your prescription and the lenses that suit it." },
-    { name: "Frame fitting and repair", description: "Adjustments and repairs so your frames sit comfortably." },
-    { name: "Free eye checkup", description: "Request a free eye checkup at the store." },
+    { value: "eye_testing", name: "Eye testing", description: "Have your eyesight checked in store." },
+    { value: "prescription_consultation", name: "Prescription consultation", description: "Talk through your prescription and the lenses that suit it." },
+    { value: "frame_fitting_repair", name: "Frame fitting and repair", description: "Adjustments and repairs so your frames sit comfortably." },
+    { value: "free_eye_checkup", name: "Free eye checkup", description: "Request a free eye checkup at the store." },
   ],
 } as const;
 
 export const categoryHref = (slug: string) => `/products?category=${slug}`;
+
+export function getCategoryLabel(slug: string): string {
+  return siteConfig.categories.find((c) => c.slug === slug)?.label ?? slug;
+}

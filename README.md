@@ -37,6 +37,12 @@ Put photos in `public/images/` and set their paths in `src/config/images.ts`. Un
 ## Store details
 Set the `NEXT_PUBLIC_STORE_*`, WhatsApp and Maps values in `.env.local`. Anything left blank is hidden on the site.
 
+## Products
+Add real products to `src/config/products.ts` (interim until admin CRUD). Prices show only if set.
+
+## Forms
+Appointment and contact forms save to Supabase. Run `supabase/migrations/0001_public_forms.sql` in the Supabase SQL editor, then set the Supabase env vars. Without them the forms show a fallback message.
+
 ## Environment
 Copy `.env.example` to `.env.local`. Never commit `.env.local`. The service-role key is server-only.
 

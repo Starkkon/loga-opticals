@@ -35,9 +35,6 @@ export function HeroCarousel({ slides }: { slides: ImageAsset[] }) {
     setIsPlaying(false);
   };
 
-  const arrowClass =
-    "rounded-full bg-background/90 p-2 text-foreground shadow-sm transition hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
-
   return (
     <div
       className="group relative mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none"
@@ -46,21 +43,20 @@ export function HeroCarousel({ slides }: { slides: ImageAsset[] }) {
       aria-roledescription="carousel"
     >
       <ImageSlot
-        key={activeSlide.src ?? activeIndex}
+        key={activeSlide.src}
         asset={activeSlide}
         aspect="h-full w-full"
         priority={activeIndex === 0}
         sizes="(min-width: 1024px) 540px, 100vw"
+        className="group"
       />
-
       {slides.length > 1 && (
         <>
-          {/* Previous / next arrows: vertically centred on the sides */}
           <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between">
             <button
               type="button"
               onClick={() => selectSlide((activeIndex - 1 + slides.length) % slides.length)}
-              className={arrowClass}
+              className="rounded-full bg-background/90 p-2 text-foreground shadow-sm transition hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               aria-label="Previous image"
             >
               <ChevronLeft aria-hidden="true" size={20} />
@@ -68,35 +64,31 @@ export function HeroCarousel({ slides }: { slides: ImageAsset[] }) {
             <button
               type="button"
               onClick={() => selectSlide((activeIndex + 1) % slides.length)}
-              className={arrowClass}
+              className="rounded-full bg-background/90 p-2 text-foreground shadow-sm transition hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               aria-label="Next image"
             >
               <ChevronRight aria-hidden="true" size={20} />
             </button>
           </div>
-
-          {/* Play/pause + dots pill: pinned to the bottom of the image */}
-          <div className="absolute inset-x-0 bottom-4 flex justify-center">
-            <div className="flex items-center gap-2 rounded-full bg-background/90 px-3 py-2 shadow-sm">
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-background/90 px-3 py-2 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setIsPlaying((playing) => !playing)}
+              className="text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              aria-label={isPlaying ? "Pause image rotation" : "Play image rotation"}
+            >
+              {isPlaying ? <Pause aria-hidden="true" size={16} /> : <Play aria-hidden="true" size={16} />}
+            </button>
+            {slides.map((slide, index) => (
               <button
+                key={slide.src ?? index}
                 type="button"
-                onClick={() => setIsPlaying((playing) => !playing)}
-                className="text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-                aria-label={isPlaying ? "Pause image rotation" : "Play image rotation"}
-              >
-                {isPlaying ? <Pause aria-hidden="true" size={16} /> : <Play aria-hidden="true" size={16} />}
-              </button>
-              {slides.map((slide, index) => (
-                <button
-                  key={slide.src ?? index}
-                  type="button"
-                  onClick={() => selectSlide(index)}
-                  className={`h-2 w-2 rounded-full transition-colors ${index === activeIndex ? "bg-primary" : "bg-foreground/30"}`}
-                  aria-label={`Show image ${index + 1} of ${slides.length}`}
-                  aria-current={index === activeIndex ? "true" : undefined}
-                />
-              ))}
-            </div>
+                onClick={() => selectSlide(index)}
+                className={`h-2 w-2 rounded-full transition-colors ${index === activeIndex ? "bg-primary" : "bg-foreground/30"}`}
+                aria-label={`Show image ${index + 1} of ${slides.length}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+              />
+            ))}
           </div>
         </>
       )}
